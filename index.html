@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff4f8">
+  <title>My Study Space — мои конспекты</title>
+  <style>
+    :root {
+      --pink:#e88eae; --pink-dark:#bd6688; --pink-light:#fff0f5;
+      --ink:#493b43; --muted:#9a8790; --line:#f3dce5; --white:#fff;
+      --shadow:0 12px 35px rgba(181,104,137,.10);
+    }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; color:var(--ink); background:#fff9fb;
+      font-family:Inter, ui-rounded, "Segoe UI", Arial, sans-serif;
+    }
+    a { color:inherit; }
+    .topbar {
+      position:sticky; top:0; z-index:5; backdrop-filter:blur(14px);
+      background:rgba(255,249,251,.88); border-bottom:1px solid var(--line);
+    }
+    .topbar-inner { max-width:1180px; margin:auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.4px; }
+    .brand-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:15px; background:var(--pink-light); font-size:22px; }
+    .brand small { display:block; font-size:11px; color:var(--muted); font-weight:500; letter-spacing:.2px; margin-top:2px; }
+    .top-note { color:var(--muted); font-size:13px; }
+    main { max-width:1180px; margin:0 auto; padding:36px 24px 70px; }
+    .hero {
+      position:relative; overflow:hidden; padding:38px; border-radius:28px;
+      background:linear-gradient(120deg,#ffe6ef,#fff1f6 55%,#fce5f0);
+      box-shadow:var(--shadow); margin-bottom:30px;
+    }
+    .hero:after { content:"✿"; position:absolute; right:40px; top:-35px; font-size:190px; color:rgba(221,132,165,.13); transform:rotate(15deg); }
+    .eyebrow { color:var(--pink-dark); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1.6px; }
+    h1 { margin:12px 0 10px; font-size:clamp(30px,5vw,48px); letter-spacing:-1.8px; line-height:1.08; }
+    .hero p { margin:0; max-width:520px; color:#806d76; line-height:1.65; }
+    .hero-chip { display:inline-flex; margin-top:22px; padding:9px 14px; border:1px solid #f4cbd9; border-radius:99px; background:rgba(255,255,255,.55); color:#96677a; font-size:12px; font-weight:700; }
+    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:28px 0 20px; flex-wrap:wrap; }
+    .section-title { margin:0; font-size:22px; letter-spacing:-.5px; }
+    .search-wrap { position:relative; width:min(100%,330px); }
+    .search-wrap span { position:absolute; left:14px; top:11px; color:#b18b9b; }
+    input[type=search] { width:100%; border:1px solid var(--line); background:white; border-radius:14px; padding:12px 14px 12px 40px; outline:none; color:var(--ink); font:inherit; }
+    input[type=search]:focus { border-color:#e7a5bc; box-shadow:0 0 0 3px #fce8ef; }
+    .filters { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:22px; }
+    .filter { border:1px solid var(--line); background:#fff; border-radius:99px; padding:9px 15px; color:#8d7882; cursor:pointer; font:600 13px inherit; transition:.2s; }
+    .filter:hover,.filter.active { background:var(--pink-light); border-color:#edb5c9; color:var(--pink-dark); }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:19px; box-shadow:0 5px 20px rgba(181,104,137,.045); display:flex; flex-direction:column; min-height:205px; transition:transform .2s,box-shadow .2s; }
+    .card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
+    .card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+    .file-icon { width:47px; height:47px; border-radius:15px; display:grid; place-items:center; background:#fff0f5; font-size:23px; }
+    .tag { font-size:11px; color:#a16f84; background:#fff3f7; border-radius:99px; padding:6px 9px; white-space:nowrap; }
+    .card h3 { margin:16px 0 6px; font-size:16px; letter-spacing:-.2px; }
+    .card p { margin:0; color:var(--muted); font-size:13px; line-height:1.5; }
+    .card-bottom { margin-top:auto; padding-top:18px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .file-meta { font-size:11px; color:#b09da5; }
+    .open-link { text-decoration:none; color:var(--pink-dark); font-size:12px; font-weight:800; padding:8px 11px; border-radius:10px; background:#fff0f5; }
+    .open-link:hover { background:#fce0ea; }
+    .empty { grid-column:1/-1; text-align:center; padding:48px 20px; border:1px dashed #eac6d4; border-radius:20px; color:var(--muted); background:#fff; }
+    .empty strong { display:block; color:var(--ink); margin-bottom:7px; }
+    .howto { margin-top:38px; padding:24px; border-radius:22px; background:#fff; border:1px solid var(--line); }
+    .howto h2 { margin:0 0 9px; font-size:18px; }
+    .howto p { margin:0; color:var(--muted); font-size:13px; line-height:1.7; }
+    .howto code { background:#fff0f5; color:#9d5875; border-radius:5px; padding:2px 5px; }
+    footer { text-align:center; color:#b39da7; font-size:12px; padding:25px; }
+    @media(max-width:850px) { .grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
+    @media(max-width:560px) {
+      .topbar-inner{padding:12px 16px;} .top-note{display:none;}
+      main{padding:24px 16px 50px;} .hero{padding:27px 23px;}
+      .hero:after{right:4px;font-size:130px;} .grid{grid-template-columns:1fr;}
+      .toolbar{align-items:stretch;} .search-wrap{width:100%;}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🎀</div>
+        <div>My Study Space<small>твоя маленькая библиотека знаний</small></div>
+      </div>
+      <div class="top-note">учись красиво и с удовольствием ♡</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">welcome to my study corner</div>
+      <h1>Место для твоих<br>знаний и идей ✿</h1>
+      <p>Все конспекты, шпаргалки и полезные материалы — в одном уютном месте. Выбирай предмет и находи нужное.</p>
+      <div class="hero-chip">♡ organized with love</div>
+    </section>
+
+    <div class="toolbar">
+      <h2 class="section-title">Мои материалы</h2>
+      <label class="search-wrap">
+        <span>⌕</span>
+        <input id="search" type="search" placeholder="Найти конспект..." aria-label="Поиск по конспектам">
+      </label>
+    </div>
+
+    <nav class="filters" id="filters" aria-label="Фильтр по предметам"></nav>
+    <section class="grid" id="notes" aria-live="polite"></section>
+
+    <section class="howto">
+      <h2>Как добавить новый конспект? 🌷</h2>
+      <p>
+        Добавь файл в папку <code>files</code> своего репозитория, затем открой
+        <code>notes.js</code> и добавь новую запись по образцу из этого файла.
+        После сохранения изменений сайт обновится автоматически через GitHub Pages.
+      </p>
+    </section>
+  </main>
+
+  <footer>сделано с ♡ для учёбы · My Study Space</footer>
+  <script src="notes.js"></script>
+  <script>
+    const data = window.STUDY_NOTES || [];
+    const categories = ["Все", ...new Set(data.map(n => n.category))];
+    let active = "Все";
+    const filters = document.getElementById("filters");
+    const notes = document.getElementById("notes");
+    const search = document.getElementById("search");
+
+    function renderFilters() {
+      filters.innerHTML = categories.map(c =>
+        `<button class="filter ${c === active ? "active" : ""}" data-category="${escapeHtml(c)}">${escapeHtml(c)}</button>`
+      ).join("");
+      filters.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
+        active = button.dataset.category; renderFilters(); renderNotes();
+      }));
+    }
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, ch => ({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+      }[ch]));
+    }
+    function renderNotes() {
+      const q = search.value.trim().toLowerCase();
+      const shown = data.filter(n =>
+        (active === "Все" || n.category === active) &&
+        [n.title,n.description,n.category].join(" ").toLowerCase().includes(q)
+      );
+      if (!shown.length) {
+        notes.innerHTML = `<div class="empty"><strong>Пока ничего не найдено ♡</strong>Попробуй изменить запрос или выбрать другой предмет.</div>`;
+        return;
+      }
+      notes.innerHTML = shown.map(n => `
+        <article class="card">
+          <div class="card-top">
+            <div class="file-icon">${escapeHtml(n.icon || "📄")}</div>
+            <span class="tag">${escapeHtml(n.category)}</span>
+          </div>
+          <h3>${escapeHtml(n.title)}</h3>
+          <p>${escapeHtml(n.description || "Учебный материал")}</p>
+          <div class="card-bottom">
+            <span class="file-meta">${escapeHtml(n.type || "Файл")}</span>
+            <a class="open-link" href="${escapeHtml(n.file)}" target="_blank" rel="noopener">Открыть ↗</a>
+          </div>
+        </article>`).join("");
+    }
+    search.addEventListener("input", renderNotes);
+    renderFilters(); renderNotes();
+  </script>
+</body>
+</html>
