@@ -4,165 +4,186 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#fff4f8">
-  <title>My Study Space — мои конспекты</title>
+  <title>My Study Space — личная библиотека</title>
   <style>
     :root {
-      --pink:#e88eae; --pink-dark:#bd6688; --pink-light:#fff0f5;
-      --ink:#493b43; --muted:#9a8790; --line:#f3dce5; --white:#fff;
-      --shadow:0 12px 35px rgba(181,104,137,.10);
+      --pink:#df88a8; --pink-dark:#a95477; --pink-light:#fff0f5;
+      --ink:#493b43; --muted:#927f88; --line:#f0dce4; --white:#fff;
+      --shadow:0 12px 35px rgba(181,104,137,.09);
     }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; color:var(--ink); background:#fff9fb;
-      font-family:Inter, ui-rounded, "Segoe UI", Arial, sans-serif;
-    }
-    a { color:inherit; }
-    .topbar {
-      position:sticky; top:0; z-index:5; backdrop-filter:blur(14px);
-      background:rgba(255,249,251,.88); border-bottom:1px solid var(--line);
-    }
-    .topbar-inner { max-width:1180px; margin:auto; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.4px; }
-    .brand-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:15px; background:var(--pink-light); font-size:22px; }
-    .brand small { display:block; font-size:11px; color:var(--muted); font-weight:500; letter-spacing:.2px; margin-top:2px; }
-    .top-note { color:var(--muted); font-size:13px; }
-    main { max-width:1180px; margin:0 auto; padding:36px 24px 70px; }
-    .hero {
-      position:relative; overflow:hidden; padding:38px; border-radius:28px;
-      background:linear-gradient(120deg,#ffe6ef,#fff1f6 55%,#fce5f0);
-      box-shadow:var(--shadow); margin-bottom:30px;
-    }
-    .hero:after { content:"✿"; position:absolute; right:40px; top:-35px; font-size:190px; color:rgba(221,132,165,.13); transform:rotate(15deg); }
-    .eyebrow { color:var(--pink-dark); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:1.6px; }
-    h1 { margin:12px 0 10px; font-size:clamp(30px,5vw,48px); letter-spacing:-1.8px; line-height:1.08; }
-    .hero p { margin:0; max-width:520px; color:#806d76; line-height:1.65; }
-    .hero-chip { display:inline-flex; margin-top:22px; padding:9px 14px; border:1px solid #f4cbd9; border-radius:99px; background:rgba(255,255,255,.55); color:#96677a; font-size:12px; font-weight:700; }
-    .toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin:28px 0 20px; flex-wrap:wrap; }
-    .section-title { margin:0; font-size:22px; letter-spacing:-.5px; }
-    .search-wrap { position:relative; width:min(100%,330px); }
-    .search-wrap span { position:absolute; left:14px; top:11px; color:#b18b9b; }
-    input[type=search] { width:100%; border:1px solid var(--line); background:white; border-radius:14px; padding:12px 14px 12px 40px; outline:none; color:var(--ink); font:inherit; }
-    input[type=search]:focus { border-color:#e7a5bc; box-shadow:0 0 0 3px #fce8ef; }
-    .filters { display:flex; flex-wrap:wrap; gap:9px; margin-bottom:22px; }
-    .filter { border:1px solid var(--line); background:#fff; border-radius:99px; padding:9px 15px; color:#8d7882; cursor:pointer; font:600 13px inherit; transition:.2s; }
-    .filter:hover,.filter.active { background:var(--pink-light); border-color:#edb5c9; color:var(--pink-dark); }
-    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
-    .card { background:#fff; border:1px solid var(--line); border-radius:20px; padding:19px; box-shadow:0 5px 20px rgba(181,104,137,.045); display:flex; flex-direction:column; min-height:205px; transition:transform .2s,box-shadow .2s; }
-    .card:hover { transform:translateY(-3px); box-shadow:var(--shadow); }
-    .card-top { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
-    .file-icon { width:47px; height:47px; border-radius:15px; display:grid; place-items:center; background:#fff0f5; font-size:23px; }
-    .tag { font-size:11px; color:#a16f84; background:#fff3f7; border-radius:99px; padding:6px 9px; white-space:nowrap; }
-    .card h3 { margin:16px 0 6px; font-size:16px; letter-spacing:-.2px; }
-    .card p { margin:0; color:var(--muted); font-size:13px; line-height:1.5; }
-    .card-bottom { margin-top:auto; padding-top:18px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
-    .file-meta { font-size:11px; color:#b09da5; }
-    .open-link { text-decoration:none; color:var(--pink-dark); font-size:12px; font-weight:800; padding:8px 11px; border-radius:10px; background:#fff0f5; }
-    .open-link:hover { background:#fce0ea; }
-    .empty { grid-column:1/-1; text-align:center; padding:48px 20px; border:1px dashed #eac6d4; border-radius:20px; color:var(--muted); background:#fff; }
-    .empty strong { display:block; color:var(--ink); margin-bottom:7px; }
-    .howto { margin-top:38px; padding:24px; border-radius:22px; background:#fff; border:1px solid var(--line); }
-    .howto h2 { margin:0 0 9px; font-size:18px; }
-    .howto p { margin:0; color:var(--muted); font-size:13px; line-height:1.7; }
-    .howto code { background:#fff0f5; color:#9d5875; border-radius:5px; padding:2px 5px; }
-    footer { text-align:center; color:#b39da7; font-size:12px; padding:25px; }
-    @media(max-width:850px) { .grid{grid-template-columns:repeat(2,minmax(0,1fr));} }
-    @media(max-width:560px) {
-      .topbar-inner{padding:12px 16px;} .top-note{display:none;}
-      main{padding:24px 16px 50px;} .hero{padding:27px 23px;}
-      .hero:after{right:4px;font-size:130px;} .grid{grid-template-columns:1fr;}
-      .toolbar{align-items:stretch;} .search-wrap{width:100%;}
-    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--ink);background:#fff9fb;font-family:Inter,ui-rounded,"Segoe UI",Arial,sans-serif}
+    .topbar{position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);background:rgba(255,249,251,.9);border-bottom:1px solid var(--line)}
+    .topbar-inner{max-width:1180px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.4px}
+    .brand-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:15px;background:var(--pink-light);font-size:22px}
+    .brand small{display:block;font-size:11px;color:var(--muted);font-weight:500;letter-spacing:.2px;margin-top:2px}
+    .top-note{color:var(--muted);font-size:13px}
+    main{max-width:1180px;margin:0 auto;padding:32px 24px 70px}
+    .hero{position:relative;overflow:hidden;padding:36px;border-radius:28px;background:linear-gradient(120deg,#ffe6ef,#fff1f6 55%,#fce5f0);box-shadow:var(--shadow);margin-bottom:26px}
+    .hero:after{content:"✿";position:absolute;right:42px;top:-40px;font-size:190px;color:rgba(221,132,165,.13);transform:rotate(15deg);pointer-events:none}
+    .eyebrow{color:var(--pink-dark);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.6px}
+    h1{margin:12px 0 10px;font-size:clamp(29px,5vw,46px);letter-spacing:-1.7px;line-height:1.1}
+    .hero p{margin:0;max-width:620px;color:#806d76;line-height:1.65}
+    .hero-chip{display:inline-flex;margin-top:20px;padding:8px 13px;border:1px solid #f4cbd9;border-radius:99px;background:rgba(255,255,255,.55);color:#96677a;font-size:12px;font-weight:700}
+    .tabs{display:flex;gap:9px;flex-wrap:wrap;margin:25px 0 22px}
+    .tab{border:1px solid var(--line);background:#fff;border-radius:13px;padding:11px 16px;color:#8d7882;cursor:pointer;font:600 14px inherit;transition:.18s}
+    .tab:hover,.tab.active{background:var(--pink-light);border-color:#e8afc3;color:var(--pink-dark)}
+    .tab.active{box-shadow:0 4px 12px rgba(181,104,137,.08)}
+    .section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 16px}
+    .section-title{margin:0;font-size:21px;letter-spacing:-.5px}
+    .count{font-size:12px;color:var(--muted)}
+    .filters{display:grid;grid-template-columns:minmax(220px,2fr) repeat(2,minmax(150px,1fr));gap:10px;margin-bottom:13px}
+    .field{width:100%;border:1px solid var(--line);background:white;border-radius:13px;padding:12px 13px;outline:none;color:var(--ink);font:inherit;font-size:13px;min-width:0}
+    .field:focus{border-color:#e7a5bc;box-shadow:0 0 0 3px #fce8ef}
+    .tag-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+    .tag-label{font-size:12px;color:var(--muted);font-weight:700;margin-right:2px}
+    .tag-chip{border:1px solid #f0dce4;background:#fff;border-radius:99px;padding:7px 11px;color:#987b88;font-size:11px;cursor:pointer;line-height:1.3}
+    .tag-chip:hover,.tag-chip.active{background:#ffedf3;border-color:#e8afc3;color:var(--pink-dark)}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:0 5px 20px rgba(181,104,137,.04);display:flex;flex-direction:column;min-height:205px;transition:transform .18s,box-shadow .18s}
+    .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+    .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+    .file-icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fff0f5;font-size:21px;flex-shrink:0}
+    .year{font-size:11px;color:#a16f84;background:#fff3f7;border-radius:99px;padding:6px 9px}
+    .card h3{margin:15px 0 6px;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+    .card p{margin:0;color:var(--muted);font-size:13px;line-height:1.55}
+    .card-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+    .card-tag{font-size:10px;padding:5px 8px;background:#fff5f8;border-radius:99px;color:#9d6d81}
+    .card-bottom{margin-top:auto;padding-top:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .file-meta{font-size:11px;color:#b09da5}
+    .open-link{text-decoration:none;color:var(--pink-dark);font-size:12px;font-weight:800;padding:8px 11px;border-radius:10px;background:#fff0f5;white-space:nowrap}
+    .open-link:hover{background:#fce0ea}
+    .empty{grid-column:1/-1;text-align:center;padding:45px 20px;border:1px dashed #eac6d4;border-radius:20px;color:var(--muted);background:#fff}
+    .empty strong{display:block;color:var(--ink);margin-bottom:7px}
+    .help{margin-top:34px;padding:22px 24px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+    .help h2{margin:0 0 8px;font-size:17px}
+    .help p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+    code{background:#fff0f5;color:#9d5875;border-radius:5px;padding:2px 5px}
+    footer{text-align:center;color:#b39da7;font-size:12px;padding:24px}
+    @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+    @media(max-width:560px){.topbar-inner{padding:12px 16px}.top-note{display:none}main{padding:22px 15px 48px}.hero{padding:27px 22px}.hero:after{right:4px;font-size:125px}.grid{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.filters input{grid-column:auto}.tab{flex:1}}
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-icon">🎀</div>
-        <div>My Study Space<small>твоя маленькая библиотека знаний</small></div>
-      </div>
-      <div class="top-note">учись красиво и с удовольствием ♡</div>
-    </div>
-  </header>
+<header class="topbar"><div class="topbar-inner">
+  <div class="brand"><div class="brand-icon">🎀</div><div>My Study Space<small>личная библиотека идей и исследований</small></div></div>
+  <div class="top-note">собрано с ♡</div>
+</div></header>
+<main>
+  <section class="hero">
+    <div class="eyebrow">welcome to my study space</div>
+    <h1>Мои материалы,<br>мысли и исследования ✿</h1>
+    <p>Выступления, заметки и статьи — в одном месте. Ищи по названию, году или тематическим тегам.</p>
+    <div class="hero-chip">♡ knowledge archive</div>
+  </section>
 
-  <main>
-    <section class="hero">
-      <div class="eyebrow">welcome to my study corner</div>
-      <h1>Место для твоих<br>знаний и идей ✿</h1>
-      <p>Все конспекты, шпаргалки и полезные материалы — в одном уютном месте. Выбирай предмет и находи нужное.</p>
-      <div class="hero-chip">♡ organized with love</div>
-    </section>
+  <nav class="tabs" id="tabs" aria-label="Разделы библиотеки">
+    <button class="tab active" data-tab="выступления">Мои выступления</button>
+    <button class="tab" data-tab="заметки">Мои заметки</button>
+    <button class="tab" data-tab="статьи">Мои статьи</button>
+  </nav>
 
-    <div class="toolbar">
-      <h2 class="section-title">Мои материалы</h2>
-      <label class="search-wrap">
-        <span>⌕</span>
-        <input id="search" type="search" placeholder="Найти конспект..." aria-label="Поиск по конспектам">
-      </label>
-    </div>
+  <div class="section-head">
+    <h2 class="section-title" id="sectionTitle">Мои выступления</h2>
+    <span class="count" id="count"></span>
+  </div>
 
-    <nav class="filters" id="filters" aria-label="Фильтр по предметам"></nav>
-    <section class="grid" id="notes" aria-live="polite"></section>
+  <section class="filters" aria-label="Поиск и фильтры">
+    <input class="field" id="search" type="search" placeholder="Поиск по названию, описанию и тегам…" aria-label="Поиск">
+    <select class="field" id="year"><option value="">Все годы</option></select>
+    <select class="field" id="tagSelect"><option value="">Все теги</option></select>
+  </section>
 
-    <section class="howto">
-      <h2>Как добавить новый конспект? 🌷</h2>
-      <p>
-        Добавь файл в папку <code>files</code> своего репозитория, затем открой
-        <code>notes.js</code> и добавь новую запись по образцу из этого файла.
-        После сохранения изменений сайт обновится автоматически через GitHub Pages.
-      </p>
-    </section>
-  </main>
+  <div class="tag-filter" id="quickTags"><span class="tag-label">Популярные теги:</span></div>
+  <section class="grid" id="items" aria-live="polite"></section>
 
-  <footer>сделано с ♡ для учёбы · My Study Space</footer>
-  <script src="notes.js"></script>
-  <script>
-    const data = window.STUDY_NOTES || [];
-    const categories = ["Все", ...new Set(data.map(n => n.category))];
-    let active = "Все";
-    const filters = document.getElementById("filters");
-    const notes = document.getElementById("notes");
-    const search = document.getElementById("search");
+  <section class="help">
+    <h2>Как добавить новый материал 🌷</h2>
+    <p>Загрузи файл в папку <code>files</code>, затем добавь запись в <code>materials.js</code>. Укажи раздел, название, год, описание и теги. Подробный пример и инструкция есть в README.md внутри архива.</p>
+  </section>
+</main>
+<footer>My Study Space · сделано с ♡</footer>
+<script src="materials.js"></script>
+<script>
+  const materials = window.STUDY_MATERIALS || [];
+  const tabs = [...document.querySelectorAll(".tab")];
+  const itemsEl = document.getElementById("items");
+  const searchEl = document.getElementById("search");
+  const yearEl = document.getElementById("year");
+  const tagEl = document.getElementById("tagSelect");
+  const quickTagsEl = document.getElementById("quickTags");
+  const sectionNames = { выступления:"Мои выступления", заметки:"Мои заметки", статьи:"Мои статьи" };
+  let activeTab = "выступления";
+  let activeQuickTag = "";
 
-    function renderFilters() {
-      filters.innerHTML = categories.map(c =>
-        `<button class="filter ${c === active ? "active" : ""}" data-category="${escapeHtml(c)}">${escapeHtml(c)}</button>`
-      ).join("");
-      filters.querySelectorAll("button").forEach(button => button.addEventListener("click", () => {
-        active = button.dataset.category; renderFilters(); renderNotes();
-      }));
+  const presetTags = [
+    "семинар L-функции",
+    "арифметическая геометрия МИАН",
+    "МГУ",
+    "2026",
+    "p-адические представления Галуа из арифметики"
+  ];
+
+  function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, ch => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[ch]));
+  }
+  function allTags() {
+    return [...new Set([...presetTags, ...materials.flatMap(m => m.tags || [])])].sort((a,b)=>a.localeCompare(b,"ru"));
+  }
+  function setupFilters() {
+    const years = [...new Set(materials.map(m => String(m.year || "")).filter(Boolean))].sort((a,b)=>b.localeCompare(a));
+    yearEl.innerHTML = '<option value="">Все годы</option>' + years.map(y=>`<option value="${esc(y)}">${esc(y)}</option>`).join("");
+    const tags = allTags();
+    tagEl.innerHTML = '<option value="">Все теги</option>' + tags.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("");
+    quickTagsEl.innerHTML = '<span class="tag-label">Популярные теги:</span>' + presetTags.map(t=>`<button class="tag-chip" data-tag="${esc(t)}">${esc(t)}</button>`).join("");
+    quickTagsEl.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
+      activeQuickTag = activeQuickTag === b.dataset.tag ? "" : b.dataset.tag;
+      tagEl.value = activeQuickTag;
+      updateQuickTags(); render();
+    }));
+  }
+  function updateQuickTags() {
+    quickTagsEl.querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.tag===activeQuickTag));
+  }
+  function render() {
+    const q = searchEl.value.trim().toLocaleLowerCase("ru");
+    const selectedYear = yearEl.value;
+    const selectedTag = tagEl.value;
+    const found = materials.filter(m => {
+      const tags = m.tags || [];
+      const haystack = [m.title,m.description,m.year,m.category,...tags].join(" ").toLocaleLowerCase("ru");
+      return m.section === activeTab &&
+        (!q || haystack.includes(q)) &&
+        (!selectedYear || String(m.year) === selectedYear) &&
+        (!selectedTag || tags.includes(selectedTag));
+    });
+    document.getElementById("sectionTitle").textContent = sectionNames[activeTab];
+    document.getElementById("count").textContent = `${found.length} ${found.length===1?"материал":found.length>=2&&found.length<=4?"материала":"материалов"}`;
+    if (!found.length) {
+      itemsEl.innerHTML = `<div class="empty"><strong>В этом разделе пока нет материалов ♡</strong>${materials.some(m=>m.section===activeTab)?"Попробуй изменить фильтры или поисковый запрос.":"Добавь первую запись в materials.js — и она появится здесь."}</div>`;
+      return;
     }
-    function escapeHtml(value) {
-      return String(value).replace(/[&<>"']/g, ch => ({
-        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-      }[ch]));
-    }
-    function renderNotes() {
-      const q = search.value.trim().toLowerCase();
-      const shown = data.filter(n =>
-        (active === "Все" || n.category === active) &&
-        [n.title,n.description,n.category].join(" ").toLowerCase().includes(q)
-      );
-      if (!shown.length) {
-        notes.innerHTML = `<div class="empty"><strong>Пока ничего не найдено ♡</strong>Попробуй изменить запрос или выбрать другой предмет.</div>`;
-        return;
-      }
-      notes.innerHTML = shown.map(n => `
-        <article class="card">
-          <div class="card-top">
-            <div class="file-icon">${escapeHtml(n.icon || "📄")}</div>
-            <span class="tag">${escapeHtml(n.category)}</span>
-          </div>
-          <h3>${escapeHtml(n.title)}</h3>
-          <p>${escapeHtml(n.description || "Учебный материал")}</p>
-          <div class="card-bottom">
-            <span class="file-meta">${escapeHtml(n.type || "Файл")}</span>
-            <a class="open-link" href="${escapeHtml(n.file)}" target="_blank" rel="noopener">Открыть ↗</a>
-          </div>
-        </article>`).join("");
-    }
-    search.addEventListener("input", renderNotes);
-    renderFilters(); renderNotes();
-  </script>
+    itemsEl.innerHTML = found.map(m=>`
+      <article class="card">
+        <div class="card-top"><div class="file-icon">${esc(m.icon || "📄")}</div>${m.year?`<span class="year">${esc(m.year)}</span>`:""}</div>
+        <h3>${esc(m.title)}</h3>
+        <p>${esc(m.description || m.category || "Материал")}</p>
+        <div class="card-tags">${(m.tags||[]).map(t=>`<span class="card-tag">${esc(t)}</span>`).join("")}</div>
+        <div class="card-bottom"><span class="file-meta">${esc(m.type || "Материал")}</span><a class="open-link" href="${esc(m.file)}" target="_blank" rel="noopener">Открыть ↗</a></div>
+      </article>`).join("");
+  }
+  tabs.forEach(b=>b.addEventListener("click",()=>{
+    activeTab=b.dataset.tab;
+    tabs.forEach(t=>t.classList.toggle("active",t===b));
+    render();
+  }));
+  searchEl.addEventListener("input",render);
+  yearEl.addEventListener("change",render);
+  tagEl.addEventListener("change",()=>{activeQuickTag=tagEl.value;updateQuickTags();render();});
+  setupFilters(); render();
+</script>
 </body>
 </html>
